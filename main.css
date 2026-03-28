@@ -1,0 +1,220 @@
+:root {
+    --bg-color: #050505;
+    --card-bg: rgba(20, 20, 30, 0.6);
+    --primary-neon: #00f3ff; /* Cyan */
+    --secondary-neon: #bc13fe; /* Purple */
+    --text-color: #ffffff;
+    --font-main: 'Poppins', sans-serif;
+    --font-display: 'Orbitron', sans-serif;
+}
+
+* {
+    /* margin: 0;
+    padding: 0; */
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-main);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden; /* Prevent scrollbars from particles */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Canvas Background */
+#particleCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Main Container */
+.container {
+    z-index: 1;
+    width: 100%;
+    max-width: 430px;
+    padding: 0px;
+    animation: fadeIn 1.5s ease-out;
+}
+
+/* Glassmorphism Card */
+.card {
+    margin-right: auto;
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+    transform: translateY(20px);
+    opacity: 0;
+    animation: slideUp 1s ease-out forwards;
+    animation-delay: 0.2s;
+}
+
+/* Profile Image Section */
+.profile-section {
+    margin-bottom: 30px;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 2;
+}
+
+.glow-ring {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--primary-neon);
+    border-bottom-color: var(--secondary-neon);
+    animation: spin 4s linear infinite;
+    z-index: 1;
+}
+
+.username {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+.fristName {
+    color: white;
+}
+.sName {
+    color: var(--primary-neon);
+}
+
+.welcome-text {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* Social Grid */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    padding: 15px 5px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin: 10px 0;
+    width: 150px ;
+    margin-right: 25px;
+    margin-top: 15px;
+    align-items: center;
+}
+
+.social-link i {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.social-link span {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    color: white;
+}
+
+/* Hover Effects */
+.social-link {
+    transform: translateY(-5px) scale(1.05);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px var(--primary-neon);
+    border: 1px solid var(--primary-neon);
+}
+
+.social-link i {
+    transform: scale(1.2);
+    color: var(--primary-neon);
+}
+
+.social-link span {
+    opacity: 1;
+}
+
+/* Specific Brand Colors on Hover (Optional) */
+.social-link.facebook { box-shadow: 0 0 15px #1877f2; border-color: #1877f2; }
+.social-link.instagram { box-shadow: 0 0 15px #e4405f; border-color: #e4405f; }
+.social-link.tiktok { box-shadow: 0 0 15px #00f2ea; border-color: #00f2ea; }
+.social-link.whatsapp { box-shadow: 0 0 15px #25d366; border-color: #25d366; }
+.social-link.telegram { box-shadow: 0 0 15px #0088cc; border-color: #0088cc; }
+.social-link.phone { box-shadow: 0 0 15px #ff9f43; border-color: #ff9f43; }
+.social-link.snapchat { box-shadow: 0 0 15px #fffc00; border-color: #fffc00; }
+.social-link.x-twitter { box-shadow: 0 0 15px #ffffff; border-color: #ffffff; }
+
+/* Animations */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .username {
+        font-size: 1.5rem;
+    }
+    .social-link{
+        width: 100%;
+    }
+    .card {
+        padding: 30px 20px;
+    }
+}
